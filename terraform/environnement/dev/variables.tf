@@ -1,14 +1,47 @@
 variable "subscription_id" {
-  type      = string
-  sensitive = true
+  description = "ID de l'abonnement Azure"
+  type        = string
+  sensitive   = true
 }
 
 variable "resource_group_name" {
-  type    = string
-  default = "rg-migration-finops-dev"
+  description = "Nom du Resource Group Azure"
+  type        = string
+  default     = "rg-migration-finops-dev"
 }
 
 variable "location" {
-  type    = string
-  default = "westeurope"
+  description = "Région Azure où créer les ressources"
+  type        = string
+  default     = "belgiumcentral"
+}
+
+variable "environment" {
+  description = "Nom de l'environnement (dev, staging, prod)"
+  type        = string
+  default     = "dev"
+}
+
+variable "vnet_name" {
+  description = "Nom du réseau virtuel (VNet)"
+  type        = string
+  default     = "vnet-migration-finops-dev"
+}
+
+variable "vnet_address_space" {
+  description = "Plage d'adresses du VNet"
+  type        = list(string)
+  default     = ["10.0.0.0/16"]
+}
+
+variable "subnet_name" {
+  description = "Nom du sous-réseau"
+  type        = string
+  default     = "subnet-migration-finops-dev"
+}
+
+variable "subnet_address_prefixes" {
+  description = "Plage d'adresses du sous-réseau"
+  type        = list(string)
+  default     = ["10.0.1.0/24"]
 }
