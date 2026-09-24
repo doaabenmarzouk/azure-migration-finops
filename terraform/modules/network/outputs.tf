@@ -21,3 +21,7 @@ output "nsg_id"  {
     description = "ID du Network Security Group créé"
     value       =   azurerm_network_security_group.nsg.id
 }
+output "vnet_address_space" {
+  description = "Plage d'adresses du réseau virtuel"
+  value       = azurerm_virtual_network.network.address_space
+}

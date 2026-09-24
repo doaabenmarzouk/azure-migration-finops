@@ -50,3 +50,22 @@ variable "nsg_name" {
   type        = string
   default     = "nsg-migration-finops-dev"
 }
+
+variable "acr_name" {
+  description = "Nom globalement unique de l'Azure Container Registry"
+  type        = string
+  default     = "acrmigrationfinopsdev01"
+}
+
+variable "acr_sku" {
+  description = "SKU de l'Azure Container Registry"
+  type        = string
+  default     = "Basic"
+
+  validation {
+    condition     = contains(["Basic", "Standard", "Premium"], var.acr_sku)
+    error_message = "Le SKU doit être Basic, Standard ou Premium."
+  }
+}
+
+

@@ -15,5 +15,20 @@ output "subnet_id" {
 }
 
 output "vnet_address_space" {
-  value = azurerm_virtual_network.network.address_space
+  value = module.network.vnet_address_space
+}
+
+output "acr_name" {
+  description = "Nom de l'Azure Container Registry"
+  value       = module.acr.acr_name
+}
+
+output "acr_login_server" {
+  description = "Serveur de connexion de l'Azure Container Registry"
+  value       = module.acr.login_server
+}
+
+output "acr_id" {
+  description = "ID de l'Azure Container Registry"
+  value       = module.acr.acr_id
 }
