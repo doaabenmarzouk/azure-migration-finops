@@ -3,15 +3,15 @@ output "resource_group_name" {
 }
 
 output "virtual_network_name" {
-  value = azurerm_virtual_network.network.name
+  value = module.network.vnet_name
 }
 
 output "subnet_name" {
-  value = azurerm_subnet.subnet.name
+  value = module.network.subnet_name
 }
 
 output "subnet_id" {
-  value = azurerm_subnet.subnet.id
+  value = module.network.subnet_id
 }
 
 output "vnet_address_space" {

@@ -45,3 +45,8 @@ variable "subnet_address_prefixes" {
   type        = list(string)
   default     = ["10.0.1.0/24"]
 }
+variable "nsg_name" {
+  description = "Nom du Network Security Group"
+  type        = string
+  default     = "nsg-migration-finops-dev"
+}
