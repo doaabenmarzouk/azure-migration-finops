@@ -68,4 +68,7 @@ variable "acr_sku" {
   }
 }
 
-
+variable "aks_name" {
+  description = "Nom du cluster AKS"
+  type        = string
+}
