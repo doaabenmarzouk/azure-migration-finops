@@ -52,7 +52,7 @@ module "aks" {
   dns_prefix             = var.aks_dns_prefix    # ← celle-ci
   subnet_id               = module.network.subnet_id   # pas une variable, ignore
   node_count              = 1                       # valeur en dur, pas une variable
-  vm_size                  = "Standard_B2s"        # valeur en dur, pas une variable
+  vm_size                  = "Standard_DS2_v2"        # valeur en dur, pas une variable
   sku_tier                  = "Free"                # valeur en dur, pas une variable
   enable_auto_scaling     = false                 # valeur en dur, pas une variable
   tags                        = local.common_tags   # pas une variable

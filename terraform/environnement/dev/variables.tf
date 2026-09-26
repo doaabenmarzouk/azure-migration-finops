@@ -71,4 +71,11 @@ variable "acr_sku" {
 variable "aks_name" {
   description = "Nom du cluster AKS"
   type        = string
+  default     = "aks-migration-finops-dev"
+}
+
+variable "aks_dns_prefix" {
+  description = "Préfixe DNS du cluster AKS"
+  type        = string
+  default     = "aksmigrationfinopsdev"
 }

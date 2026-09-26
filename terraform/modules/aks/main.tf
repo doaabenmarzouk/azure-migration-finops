@@ -16,6 +16,15 @@ resource "azurerm_kubernetes_cluster" "aks" {
     max_count            = var.enable_auto_scaling ? var.max_count : null
   }
 
+  network_profile {
+    network_plugin      = "azure"
+    network_plugin_mode = "overlay"
+
+    service_cidr   = "10.240.0.0/16"
+    dns_service_ip = "10.240.0.10"
+    pod_cidr       = "10.244.0.0/16"
+  }
+
   identity {
     type = "SystemAssigned"
   }

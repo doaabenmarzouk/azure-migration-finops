@@ -54,7 +54,7 @@ variable "node_count" {
 variable "vm_size" {
   description = "Taille des machines virtuelles du pool système"
   type        = string
-  default     = "Standard_B2s"
+  default     = "Standard_DS2_v2"
 
   validation {
     condition     = length(trimspace(var.vm_size)) > 0
