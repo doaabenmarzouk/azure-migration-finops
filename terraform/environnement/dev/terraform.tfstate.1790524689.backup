@@ -1,0 +1,686 @@
+{
+  "version": 4,
+  "terraform_version": "1.15.6",
+  "serial": 32,
+  "lineage": "2355ac6f-c56f-d105-3def-b82addf997a4",
+  "outputs": {
+    "acr_id": {
+      "value": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.ContainerRegistry/registries/acrmigrationfinopsdev01",
+      "type": "string"
+    },
+    "acr_login_server": {
+      "value": "acrmigrationfinopsdev01.azurecr.io",
+      "type": "string"
+    },
+    "acr_name": {
+      "value": "acrmigrationfinopsdev01",
+      "type": "string"
+    },
+    "resource_group_name": {
+      "value": "rg-migration-finops-dev",
+      "type": "string"
+    },
+    "subnet_id": {
+      "value": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/virtualNetworks/vnet-migration-finops-dev/subnets/subnet-migration-finops-dev",
+      "type": "string"
+    },
+    "subnet_name": {
+      "value": "subnet-migration-finops-dev",
+      "type": "string"
+    },
+    "virtual_network_name": {
+      "value": "vnet-migration-finops-dev",
+      "type": "string"
+    },
+    "vnet_address_space": {
+      "value": [
+        "10.0.0.0/16"
+      ],
+      "type": [
+        "set",
+        "string"
+      ]
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "migration",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev",
+            "location": "belgiumcentral",
+            "managed_by": "",
+            "name": "rg-migration-finops-dev",
+            "tags": {
+              "environment": "dev",
+              "managed_by": "terraform",
+              "project": "azure-migration-finops"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "rg-migration-finops-dev",
+            "subscription_id": "db64a48f-1849-4588-9958-880270f4e81e"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo1NDAwMDAwMDAwMDAwLCJkZWxldGUiOjU0MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjo1NDAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "module": "module.acr",
+      "mode": "managed",
+      "type": "azurerm_container_registry",
+      "name": "acr",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "admin_enabled": false,
+            "admin_password": "",
+            "admin_username": "",
+            "anonymous_pull_enabled": false,
+            "azuread_authentication_as_arm_policy_enabled": true,
+            "data_endpoint_enabled": false,
+            "data_endpoint_host_names": [],
+            "encryption": [],
+            "export_policy_enabled": true,
+            "georeplications": [],
+            "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.ContainerRegistry/registries/acrmigrationfinopsdev01",
+            "identity": [],
+            "location": "belgiumcentral",
+            "login_server": "acrmigrationfinopsdev01.azurecr.io",
+            "name": "acrmigrationfinopsdev01",
+            "network_rule_bypass_for_tasks_enabled": false,
+            "network_rule_bypass_option": "AzureServices",
+            "network_rule_set": [],
+            "public_network_access_enabled": true,
+            "quarantine_policy_enabled": false,
+            "resource_group_name": "rg-migration-finops-dev",
+            "retention_policy_in_days": 0,
+            "role_assignment_mode": "LegacyRegistryPermissions",
+            "sku": "Basic",
+            "tags": {
+              "environment": "dev",
+              "managed_by": "terraform",
+              "project": "azure-migration-finops"
+            },
+            "timeouts": null,
+            "trust_policy_enabled": false,
+            "zone_redundancy_enabled": false
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "admin_password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIyIn0=",
+          "dependencies": [
+            "azurerm_resource_group.migration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.aks",
+      "mode": "managed",
+      "type": "azurerm_kubernetes_cluster",
+      "name": "aks",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "aci_connector_linux": [],
+            "ai_toolchain_operator_enabled": false,
+            "api_server_access_profile": [],
+            "auto_scaler_profile": [],
+            "automatic_upgrade_channel": "",
+            "azure_active_directory_role_based_access_control": [],
+            "azure_policy_enabled": false,
+            "bootstrap_profile": [
+              {
+                "artifact_source": "Direct",
+                "container_registry_id": ""
+              }
+            ],
+            "confidential_computing": [],
+            "cost_analysis_enabled": false,
+            "current_kubernetes_version": "1.35.7",
+            "custom_ca_trust_certificates_base64": null,
+            "default_node_pool": [
+              {
+                "auto_scaling_enabled": false,
+                "capacity_reservation_group_id": "",
+                "fips_enabled": false,
+                "gpu_driver": "",
+                "gpu_instance": "",
+                "host_encryption_enabled": false,
+                "host_group_id": "",
+                "kubelet_config": [],
+                "kubelet_disk_type": "OS",
+                "linux_os_config": [],
+                "max_count": 0,
+                "max_pods": 250,
+                "min_count": 0,
+                "name": "default",
+                "node_count": 1,
+                "node_labels": {},
+                "node_network_profile": [],
+                "node_public_ip_enabled": false,
+                "node_public_ip_prefix_id": "",
+                "only_critical_addons_enabled": false,
+                "orchestrator_version": "1.35",
+                "os_disk_size_gb": 128,
+                "os_disk_type": "Managed",
+                "os_sku": "Ubuntu",
+                "pod_subnet_id": "",
+                "proximity_placement_group_id": "",
+                "scale_down_mode": "Delete",
+                "snapshot_id": "",
+                "tags": null,
+                "temporary_name_for_rotation": "",
+                "type": "VirtualMachineScaleSets",
+                "ultra_ssd_enabled": false,
+                "upgrade_settings": [
+                  {
+                    "drain_timeout_in_minutes": 0,
+                    "max_surge": "10%",
+                    "node_soak_duration_in_minutes": 0,
+                    "undrainable_node_behavior": ""
+                  }
+                ],
+                "vm_size": "Standard_DS2_v2",
+                "vnet_subnet_id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/virtualNetworks/vnet-migration-finops-dev/subnets/subnet-migration-finops-dev",
+                "workload_runtime": "",
+                "zones": null
+              }
+            ],
+            "disk_encryption_set_id": "",
+            "dns_prefix": "aksmigrationfinopsdev",
+            "dns_prefix_private_cluster": "",
+            "edge_zone": "",
+            "fqdn": "aksmigrationfinopsdev-yrw28hdj.hcp.belgiumcentral.azmk8s.io",
+            "http_application_routing_enabled": false,
+            "http_application_routing_zone_name": "",
+            "http_proxy_config": [],
+            "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.ContainerService/managedClusters/aks-migration-finops-dev",
+            "identity": [
+              {
+                "identity_ids": null,
+                "principal_id": "aeb48f80-f3ba-4bae-b6ce-9ad25b6a42e1",
+                "tenant_id": "f866a131-920d-46a8-9b24-f04aa9d17e2b",
+                "type": "SystemAssigned"
+              }
+            ],
+            "image_cleaner_enabled": null,
+            "image_cleaner_interval_hours": null,
+            "ingress_application_gateway": [],
+            "key_management_service": [],
+            "key_vault_secrets_provider": [],
+            "kube_admin_config": [],
+            "kube_admin_config_raw": "",
+            "kube_config": [
+              {
+                "client_certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZIakNDQXdhZ0F3SUJBZ0lSQUtqK0d0ZDVoUmhOMEtramY5SHVmVk13RFFZSktvWklodmNOQVFFTEJRQXcKRFRFTE1Ba0dBMVVFQXhNQ1kyRXdIaGNOTWpZd09USTJNVFV5TXpBMVdoY05Namd3T1RJMk1UVXpNekExV2pBdwpNUmN3RlFZRFZRUUtFdzV6ZVhOMFpXMDZiV0Z6ZEdWeWN6RVZNQk1HQTFVRUF4TU1iV0Z6ZEdWeVkyeHBaVzUwCk1JSUNJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBZzhBTUlJQ0NnS0NBZ0VBMHR4NGpxTjdNWGdoTjhYeE80WDQKc1A4Z29wM2dKdGtuVEpwcHFmUFd3NWs4Zkg4bWk4VVk0Ny81ZXEvYkJEdlFMZVJjbWNuRFkzenlPSFlXa21yaApNR3hzL0xTUHpzdHh5L0hEU1MzM1ZaRk4yTlBDaEU0V2RDNzRhbitDdVBpbkI4TUpNVVFnNVh3ak02M09pb0tsCnZQZkk5TFRlWlhLdjg4eUFDaE9aVEN5Y2N6OGdsWjkxREJHSHNDSEkrSkdENit3eVJTWXdkaG5MVGFiT25mQzUKeVRRSmhtcTNQUVVOK0M4TjhlSGdFVmg0czRkNkRyYmM3RVhxNE5xWGhIUmJocHlPT3FhL3JpVU4yb3l0TWJTZQpiQmIwVmtTZ2ZLQVZrZ1U5QkUvdlNnUjJzU3ZIV29yUlBiSmZlTVJNSmRWSkl2eS93d0dsYlZyVXhYV1lvR28yCkhVaEFMM2xMNE5NVjlzTWpGVlN4Si8vWTFwT2paTG1jb2R3UVVJT0dPV3EyYWxnM1NBSHd1dG1rNjdnVW5GWksKaDZtclFyZmFxNzJveGNUdVRtTFUzMzhHQXBZcWR1ejAxRVlQNmtJVHlpYzcwZSt2VUx2RXNES3hKTDBqaloyVwpKNm9jSkt5V3JtN0pXcjFTM1RzbFNhck55cHFJZmdlb2p5TloxRUl5VlEyWDhpOXBSWTdQMnk4bTQ5WCsrZlRwCnRZV29OYlNVTEN4TmdsU3pFN3E3ZGFOQWk5K3FPQUpJSXNkMFNwdjBSY3hvRXhOSnJOaUpDU0htQWtIMnJIcGkKMi90SDg4di8veUQrT3hNL056bHo0SHBmemxCUHNZNkYxNTRTdUdCR2tMTk1ZcC83SW80ZDd6RzZnK1dCRDlWTQoxMHpyQ1lzYnVReE5DcmVxaFl4eUFaRUNBd0VBQWFOV01GUXdEZ1lEVlIwUEFRSC9CQVFEQWdXZ01CTUdBMVVkCkpRUU1NQW9HQ0NzR0FRVUZCd01DTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVVStIQmhWZCsKV0Vrei9oQ0loWkFtTU1SbkE2OHdEUVlKS29aSWh2Y05BUUVMQlFBRGdnSUJBQldVNEdWSnlESGFJY3FDMDlyRAp3UTFQTHRmNUx3d1R4RFRuaVdDVi9DMDhyajB0VjBGd29qWjl5eVM2cUVia3hCeGdvSVRSK3l2aGxEVVFsL25LCndlajRlYXRWRDdGVWtNYlZGeS9rUTBIUXA4ekVvcFZiU0N1czZxdHNEUWI3Q2NweXJpWC9PaE0rU1RKRHQ4a0kKeHk2dXhnbXN2dm03SFZTS3hJeDFjYnAyUmVKNzNuZTZYNWlLRVYyRE5LK0pKUVBhbXVYU0lHVFc2ZjRmUmJ6bQpwQXczWjRiNDFySUdqdDlRZkVUUmFraGVpaE1ORGoxbGljUFUwNlN4WVdtbnhoUEx5aGdRSUdDVzlWUmpGRFpCCnBuc2N4MklKOVludlM5MkJScnV3bXBXQ3BvMWpIM3JwT010MDk5dzFFRTNUYm12aFl1d0Z4ZU1QdFpteHZndnUKT1YxWXVZWTVMVjk1bFFUdzRpSmlYTER3RWxLc1BNUWtsVWFBeDBSSW1YbjVsMVVlSDhBSWovRW5qN3hxZlRnYQpkZFFvMmF1ZjFOUnlGR0tDdCtQZEJUNzVjMy8yMFg4ZlhrbnJPUEdybWtLbTc1a0Q4ZENnWDFHK1V0WDhTd1NFCnA1TklkNjBkMU5ZcW9iVC9BcnJWei9YSEhLbTNSbDRqajFGYktpUzBDWWM1NGE5VU1jT1FTQjVsMVRuQlI1bXQKOFBjekoxQ2llTTZaRXBCUWRQdDhaSUN0Q1hJWXJ1dVJSdzVqQ050U3RkK3hnQm91TGFrRm1LM09vNG0yb3JhMQpkcFcwRWhaT3h2VHRZaFVIVEVIajh2dDNCaGtsdEtiUnUrN21PWEMxdUhJbDVjcndHeFZmN1RyQnRWSXBkYVdSCnhyZ0p2Z3VqWERtdzVpZW1POWRJVE1RRAotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+                "client_key": "LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlKS1FJQkFBS0NBZ0VBMHR4NGpxTjdNWGdoTjhYeE80WDRzUDhnb3AzZ0p0a25USnBwcWZQV3c1azhmSDhtCmk4VVk0Ny81ZXEvYkJEdlFMZVJjbWNuRFkzenlPSFlXa21yaE1HeHMvTFNQenN0eHkvSERTUzMzVlpGTjJOUEMKaEU0V2RDNzRhbitDdVBpbkI4TUpNVVFnNVh3ak02M09pb0tsdlBmSTlMVGVaWEt2ODh5QUNoT1pUQ3ljY3o4ZwpsWjkxREJHSHNDSEkrSkdENit3eVJTWXdkaG5MVGFiT25mQzV5VFFKaG1xM1BRVU4rQzhOOGVIZ0VWaDRzNGQ2CkRyYmM3RVhxNE5xWGhIUmJocHlPT3FhL3JpVU4yb3l0TWJTZWJCYjBWa1NnZktBVmtnVTlCRS92U2dSMnNTdkgKV29yUlBiSmZlTVJNSmRWSkl2eS93d0dsYlZyVXhYV1lvR28ySFVoQUwzbEw0Tk1WOXNNakZWU3hKLy9ZMXBPagpaTG1jb2R3UVVJT0dPV3EyYWxnM1NBSHd1dG1rNjdnVW5GWktoNm1yUXJmYXE3Mm94Y1R1VG1MVTMzOEdBcFlxCmR1ejAxRVlQNmtJVHlpYzcwZSt2VUx2RXNES3hKTDBqaloyV0o2b2NKS3lXcm03SldyMVMzVHNsU2FyTnlwcUkKZmdlb2p5TloxRUl5VlEyWDhpOXBSWTdQMnk4bTQ5WCsrZlRwdFlXb05iU1VMQ3hOZ2xTekU3cTdkYU5BaTkrcQpPQUpJSXNkMFNwdjBSY3hvRXhOSnJOaUpDU0htQWtIMnJIcGkyL3RIODh2Ly95RCtPeE0vTnpsejRIcGZ6bEJQCnNZNkYxNTRTdUdCR2tMTk1ZcC83SW80ZDd6RzZnK1dCRDlWTTEwenJDWXNidVF4TkNyZXFoWXh5QVpFQ0F3RUEKQVFLQ0FnQWYrbVdpSkRManJyZEM4UmNEa3U3RFVQM1BDNmhaMitiMDNCb1lOeTJqM2xKcEF4T0NjUEswWDRIagpWRllmeno1a0oxVFAwZVI2NnhFRTlRdTVTdEk1K01lU2o0T2J0Z2pkQ0I0NHMrcmxwREt0Sm5oQ2ZtRXpYNGczCkJuMTV0ZVFHN2xJdmtZaDNwUnJsbEg5VlREajhib3VnYU9tdGN2WXlRQnBPN09mN3dHdzlvaDQ3OHNIYWdiSVYKU1Jwa2NCVVVxMjU0UkRGblI4UW9VNXJVSXhUWjZiVmtHRDBQMlB0a1h5WjdQMmt1MkQ3OTR4YmtzbURReUUyMQpxaEQrZW5NQytDMHR3ZW9oNithczlWYXl5aFNZaWVhbVNxUVlJbU1ERVI1TzBCeVhHaFF5REZTZ2E1c09BMFl0ClYzL0E0UmJGWXBWbWFwSi9BaDV3ajhRRTEvYTZ0WGJkTlVsNG9BTUZvU3drKy95aWNsam9remtvR0ExSEVZaXYKYmdicXdxT051b0FuTGVVdGtoMUVkWWd1UC9MS1gxOWxlUVYvSy9CeThJcGFFaUJkQ1dmZ1lKbUNaWE52SE5pRwprY09HdGYrNEorKzE1L2UxQnlvRGZ6RFVGRUVPQXBQUXdCMzR2c3RpcklIZE9QUnk5UVliTmlxZnljS0E4Nko2CkpsT3RjMmxaTDVuMWZQY2hraDYweGR2R3E5azJTN2ptZG0wMzJlSEhDRjF6VWlzRTRPTmpkUUFLcXRXaUlvNTUKOUM0a1BoU1luSmRXV1g5WTRYYjhKaTBVc2VUTllRc3lyTk1odkNtQWlLdGJpMUplRjJjZTZMeXdvYU8yRGdhUgp3SDJ6YlEyZ1ZKNGtPTjBOMitVb0M5cllLWUowU0d0MDNwZmp1QWNRek1SV2xpaFA3UUtDQVFFQTE2L1Rnci8vCmlCZmsrK3hkTXphSlZqOWxzMEo3SnU5MUxRK2YzS1h0dWYxS0tEUUgvSWxEbGpqZjBHYUkxeTErUWFEOGpuNWIKOHpCb0xEV0wvTmxiKy9UblVjME0vVkZsQUFISHdzKzBhb3FhcndwMzRkTXJweG0vMnlVRTE3cjZMeU94T1o3ZwppZ2lZMXJmTFlScTNOSERvNFRwT05VZzBlRjlRUVkxU1pUL2VLRHRxd2NPWm5pVXJ4U3N6VXZwV1N0TnBDd01CCnd1bThOZ2hCSUpwK2VFdncxMjBBUEpGc3NGNkFaUGxDcHlJak1DNUZUT0w2US93amlwZmlPRzlpcTVCNENOdXQKc0NteE0rZEhsZnRLcDg0MmdPMDg5MFpISkxqTkFSYlNmM2NqdlpzcnFTQWU4b2VaV0JJZmJJL29jcnhHSllucwp4Ym94ZEpKVGZJb3Vsd0tDQVFFQStrVy8wY3ljSmYwUys5ZGpYRmdFVFBFZXdtZDQ1K3hHd1RHTlh6eVd3Z3l5CnQra0pudTdpZ2l1cUtYSjYxSzF5MmhLbUxGLzlieVVzV1djNDY1bG1rU0huM296SUFJb1oxSUJiWElSallacWYKY3V6ZU41U2NxRUlMTVBVTWQ0WjdRQ1ZQdWNnTjJzRitDSmRlSDRyZTN4Mko5bHFnNyttTFJKdldpSXNuN1FTSQpVcDQwZHFSK0hXMXBpeUkzN0FxUld0ZWd3NG5YNzArQldEalVhalkydzdiT0xRSG9aRjZzbTA1eFFpNnlLTlR5CjBaRlpER3FUUE01bHAxZnFqc1dSVWl5dmdmczRtbktYa2lCZld2NG1xU1ZUNndHdEs3UVk4U2hEOHZHRUV6S0gKTGFBQU1WUVV5YkhNRzNYL0FSbnI2MUZmbGkzdDk5YjBkMFplZEdMK0Z3S0NBUUFKTGNWZGloZ3d6WHVFTVJIaQpUUTdaS2NlRk1tNFZRUm1HZW1TK09oMTh6Y2VySUZPNnJvaSt5dHJUZnBtU05yQnAwSlVPNTFlNGFMWDJNNjBxCmJJR2FubGg5eGJFbzBwN3V1aVNyS0xXdjF3Z3dMTXpmUW1KWU1TTldDeVJDbmdWcG5pWTdvb1JCdTQzdGpWTE4KWmhxbjA2cEZjM3JDajdrVDZsSjdCNjJhKzNYVDFudDdsWHhqRzRmYVV6VlM4YTVjYnRUSWtDOHlBVXB1TGptLwpUblBWWUwzMkhRQm1rM1hCcDdQbEdDcDYvRnZzLy9zWkE0dk0rdHowVi9SYm5IbmhmVHR1ZlJMT0xXZ0tJbXlNCmVHNDc1KzJ2M09pOFNUUmIzclZ5dDJycjI4RWNuNDdqR3FmV2dHakpNN1E4cFg4cDZ0TTlZN284eStpdzRrMUYKUG9ndkFvSUJBUUNIZkxFT2kvMVFsNFBxY0wwcXBiK1dROGFLS2VnTGJoOFR3WmF1SXlmZVgyOTFIcVNGdFA5TQp4d1Mwc1hRTHBPYVRaaHN0MUwxbnFURXNLVFJvWDBCbWUzdUNRS2FabkNuRm44TlYvNW1wb2tLRnZmUERGU0lGCitOTUVLdlVYMCtidllBT2NLTkJQU0FiSjhlQVRwV05vV0I1ekRyY25pa0JKNFMrdjlkMmtjNXExVjA1Qm1HVnAKMnV5VFZPLy9TZTFNeDRVUnRwTCt6QVRTMU5reHNxM05JQzdYc0x1MWNvZHhBSE5TQitPTk5WTkszcXZkaStpdgp0M0RTdWthU0NpVFUzcm9ZM1A3VXBncW1JZjVkVFU5eXJIR1V2UENadzBMcGN3bnVBSSttc09qN2F5NFBobHhHCm9JbEZxSWhuZVRmOXlheThxWnExWEZvMkpCTklZTHI3QW9JQkFRQ2d5UW1MOFU4VUhxZE5HRFNXNDBnMGpFcWMKU0dmUHA4V1kwYStiNUVURXlFREVlalgyTkZvd0hCSDhibnFQcWxUYUplcjh4NGlqWnpST0dHRFIzWjlDVCtnZQpWQkJFOGMvK0lzUUdnQmhPR2RXblNGUE1nd053TVY2Ym5vREg0NE0rQTlwQWVIbWpOcWExRy9vYkNNY0hQTzBICkt5VklCczZmUmdDOTdjbURqUXM0dW13cHVhRHpPTDlTNjlmZ3RvRU44Z3B0UVRJa3liNTdSL2FYKzllc2NiK0cKMDQ2RVNSZ2orMU9aK2U1d3hhcmNkbGpreGIyeWJHVGZGQld5Y2VKL1VvdXdtbnBaVVFrYi9RM3hVd3FBVE9iMQpORlhtZFFKbFVpSlVPamdTMEduMjRvZWtOcVV1Y3NPMk9VQTNCaVJKQWFyMERxcGltUWlQTTNGN2hMMzgKLS0tLS1FTkQgUlNBIFBSSVZBVEUgS0VZLS0tLS0K",
+                "cluster_ca_certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUU2RENDQXRDZ0F3SUJBZ0lRZjcvRkRGamloMUl0QXpUNnVEUFRwekFOQmdrcWhraUc5dzBCQVFzRkFEQU4KTVFzd0NRWURWUVFERXdKallUQWdGdzB5TmpBNU1qWXhOVEl6TURWYUdBOHlNRFUyTURreU5qRTFNek13TlZvdwpEVEVMTUFrR0ExVUVBeE1DWTJFd2dnSWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUNEd0F3Z2dJS0FvSUNBUURkClVlV1JuTEFlU01iMXFrVnJIdWgyL09QWHkyUVZmY1lZVWJsYjZDRnV4VnN0MUFQbW9KeGt5dGV1T3hHVyszTi8KbFBOTVN3aGIwZ05pdWFFK2luMDduVDNsdDVobGxnU2poWnhMUWVzbjZSeWN2SFlOUVpramVYaEh4Ukl5OW5LOQplUFB3eVJVTTlxZmROMS9veVlNZllieENQWEwvWjh2bGZwV3prcVJTdlVKSDhYT2QyaTA1Y0tXQ29tWFdEcTZjCml0ZkVYQ3dNT1ZEaW1DZ29MdUhodHViY0RKMmdOSTltVlVtd1JLWWppWGNKK0twanlOVkRBcDNVd3VFZGtYdE8KSjN6QmJwRnRjNW9pSGJseXNPQzhJK0FqTXpBU2NVYlJVa0EwcUUvOXFyamRJVlVpOHM3Skg3OXdMRS9LMzRrRQo0YVd4TGpLTG5OWEZzRVhabmh2aUE2YmlaUXFVOVFEQ2ZhaGtpMlVXNWJMTEM2VW1MdnkwbElEeDhrRGFmS256CnpsK3F2WVM2cTVZRkJPR2JOSVkwd2VORGR0eE5jdnlxMm5KZk5IU0k1ZjdrMXhIQjJXb1JHeGlYZXlJOUh0d2gKRWdHVHpEV1NmZnlGN3hjTysrbW9aNEdXU1dwZzFiMGpZTEY3VTVPb05oZm9oUTdWN1NDbjAvWUhQK0d3RmdKbApjYU5LbUtzYVVSMzZ5aFRoZTNLK0ZrdTRSZWpqcnR0bWFVZGJ1RTk5RmIzRFkxcmpKY0g1b3hIRWNlM3I1QWRFCjVJZjdraTBhVkVNc0VuVmtyeHB2eXp3SldLeU9GYkdtZGFnSm9kWTJudFRnU01OSThqQmZTQ3IrZEtSMWQ3N3MKczRwaS9uMXUyMHhlOC9oUSs2KzlVYmpmd29zS0RCWmM0Q29rNXVtT2Z3SURBUUFCbzBJd1FEQU9CZ05WSFE4QgpBZjhFQkFNQ0FxUXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QWRCZ05WSFE0RUZnUVVVK0hCaFZkK1dFa3ovaENJCmhaQW1NTVJuQTY4d0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dJQkFLRVpGWmhXVGVjU2s2QUsrQUJBRmpwaUR5YVYKTlVZdXJCM29IVDVLTWJrWGE0QTRUZ25UaS82YmU2d1FFOUpVdDhiNGdMZW1JMDliMEdrdVhUNkRaeFVORSsvTgpiQzJLUmtFVVg5enJsVVdlelozWmk0V2xUbkFlbGR1YktQbkwwekpCSGZzTUdpdnUrdlNzNzA5M3hZaDNzbGp3CmErY1dQUG1ENnRSQ052NHAyTElaT0I1MmlTTS9tbEJuM1QrSStFSTlDd0kzdVR3b3ovaDYrbXhvTllGMTVtWWkKV1I3R3BJNjgxQUdscSt5Zi92RDBoUTBSeUcvYWZJcStFSXlDa0VHUVhnaFRMVld1cm8yWW9wV21JWkY2YlBVMApDSzI4anRBbkJaQm16KzM2dFh1YzBDeXBxaytIblBTcUd2L00xYXVCdk5obFl5allkaENRdW5VWFhqbE5qYmFQClptNzRtQWY4dkZndUY5NUVMbFNwZlZnQ3lYNThtTmdHanpDa2MyaW9pQmJob1dONldhYlo0RTNoRTJxU0dCSU8KbFBuM25Jb200dDNEa3RWb2lpTldqTFlidVh0NEpaa3hXaUltU1BSRDZHam5ySTVZcnU2NHdwUm5RQ3NZZlc0MAp4dUJybGcxKzk1aUJyQXVJL3VrREV6RVluZytPRFNMZXNPVzYwSlBWQUl5cnFrMFZ1UGw4NmkvWjg4RThIUXZUClp0dk4za2s3YmJnMm54RzEweGZKZTVnUi91eXpTdkZjMUg0dXh1Qlk1d1VvWjlXYk9KV0J0aVRCanBhdTM0akYKZTM3T0tyQmlGWE9tTjRqdDdjWXFhK0lycmxBVS80YVo2QzhjdDJXME5QeFhiM3hYRTJxR1pqTkV5NkR1NkYrVgpaYTBCRW9UbjFUT3FWa05ZCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                "host": "https://aksmigrationfinopsdev-yrw28hdj.hcp.belgiumcentral.azmk8s.io:443",
+                "password": "izrea3olatxhbmht3n4vhadzubi1yubx2z7v4l8ulv8amqnma10p4w1uz0sqmoprdue2ga58gce6plemgkmavqcrm446b9gqj8dg38ouxlifg3tgulq32rpyrsko64u2",
+                "username": "clusterUser_rg-migration-finops-dev_aks-migration-finops-dev"
+              }
+            ],
+            "kube_config_raw": "apiVersion: v1\nclusters:\n- cluster:\n    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUU2RENDQXRDZ0F3SUJBZ0lRZjcvRkRGamloMUl0QXpUNnVEUFRwekFOQmdrcWhraUc5dzBCQVFzRkFEQU4KTVFzd0NRWURWUVFERXdKallUQWdGdzB5TmpBNU1qWXhOVEl6TURWYUdBOHlNRFUyTURreU5qRTFNek13TlZvdwpEVEVMTUFrR0ExVUVBeE1DWTJFd2dnSWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUNEd0F3Z2dJS0FvSUNBUURkClVlV1JuTEFlU01iMXFrVnJIdWgyL09QWHkyUVZmY1lZVWJsYjZDRnV4VnN0MUFQbW9KeGt5dGV1T3hHVyszTi8KbFBOTVN3aGIwZ05pdWFFK2luMDduVDNsdDVobGxnU2poWnhMUWVzbjZSeWN2SFlOUVpramVYaEh4Ukl5OW5LOQplUFB3eVJVTTlxZmROMS9veVlNZllieENQWEwvWjh2bGZwV3prcVJTdlVKSDhYT2QyaTA1Y0tXQ29tWFdEcTZjCml0ZkVYQ3dNT1ZEaW1DZ29MdUhodHViY0RKMmdOSTltVlVtd1JLWWppWGNKK0twanlOVkRBcDNVd3VFZGtYdE8KSjN6QmJwRnRjNW9pSGJseXNPQzhJK0FqTXpBU2NVYlJVa0EwcUUvOXFyamRJVlVpOHM3Skg3OXdMRS9LMzRrRQo0YVd4TGpLTG5OWEZzRVhabmh2aUE2YmlaUXFVOVFEQ2ZhaGtpMlVXNWJMTEM2VW1MdnkwbElEeDhrRGFmS256CnpsK3F2WVM2cTVZRkJPR2JOSVkwd2VORGR0eE5jdnlxMm5KZk5IU0k1ZjdrMXhIQjJXb1JHeGlYZXlJOUh0d2gKRWdHVHpEV1NmZnlGN3hjTysrbW9aNEdXU1dwZzFiMGpZTEY3VTVPb05oZm9oUTdWN1NDbjAvWUhQK0d3RmdKbApjYU5LbUtzYVVSMzZ5aFRoZTNLK0ZrdTRSZWpqcnR0bWFVZGJ1RTk5RmIzRFkxcmpKY0g1b3hIRWNlM3I1QWRFCjVJZjdraTBhVkVNc0VuVmtyeHB2eXp3SldLeU9GYkdtZGFnSm9kWTJudFRnU01OSThqQmZTQ3IrZEtSMWQ3N3MKczRwaS9uMXUyMHhlOC9oUSs2KzlVYmpmd29zS0RCWmM0Q29rNXVtT2Z3SURBUUFCbzBJd1FEQU9CZ05WSFE4QgpBZjhFQkFNQ0FxUXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QWRCZ05WSFE0RUZnUVVVK0hCaFZkK1dFa3ovaENJCmhaQW1NTVJuQTY4d0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dJQkFLRVpGWmhXVGVjU2s2QUsrQUJBRmpwaUR5YVYKTlVZdXJCM29IVDVLTWJrWGE0QTRUZ25UaS82YmU2d1FFOUpVdDhiNGdMZW1JMDliMEdrdVhUNkRaeFVORSsvTgpiQzJLUmtFVVg5enJsVVdlelozWmk0V2xUbkFlbGR1YktQbkwwekpCSGZzTUdpdnUrdlNzNzA5M3hZaDNzbGp3CmErY1dQUG1ENnRSQ052NHAyTElaT0I1MmlTTS9tbEJuM1QrSStFSTlDd0kzdVR3b3ovaDYrbXhvTllGMTVtWWkKV1I3R3BJNjgxQUdscSt5Zi92RDBoUTBSeUcvYWZJcStFSXlDa0VHUVhnaFRMVld1cm8yWW9wV21JWkY2YlBVMApDSzI4anRBbkJaQm16KzM2dFh1YzBDeXBxaytIblBTcUd2L00xYXVCdk5obFl5allkaENRdW5VWFhqbE5qYmFQClptNzRtQWY4dkZndUY5NUVMbFNwZlZnQ3lYNThtTmdHanpDa2MyaW9pQmJob1dONldhYlo0RTNoRTJxU0dCSU8KbFBuM25Jb200dDNEa3RWb2lpTldqTFlidVh0NEpaa3hXaUltU1BSRDZHam5ySTVZcnU2NHdwUm5RQ3NZZlc0MAp4dUJybGcxKzk1aUJyQXVJL3VrREV6RVluZytPRFNMZXNPVzYwSlBWQUl5cnFrMFZ1UGw4NmkvWjg4RThIUXZUClp0dk4za2s3YmJnMm54RzEweGZKZTVnUi91eXpTdkZjMUg0dXh1Qlk1d1VvWjlXYk9KV0J0aVRCanBhdTM0akYKZTM3T0tyQmlGWE9tTjRqdDdjWXFhK0lycmxBVS80YVo2QzhjdDJXME5QeFhiM3hYRTJxR1pqTkV5NkR1NkYrVgpaYTBCRW9UbjFUT3FWa05ZCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K\n    server: https://aksmigrationfinopsdev-yrw28hdj.hcp.belgiumcentral.azmk8s.io:443\n  name: aks-migration-finops-dev\ncontexts:\n- context:\n    cluster: aks-migration-finops-dev\n    user: clusterUser_rg-migration-finops-dev_aks-migration-finops-dev\n  name: aks-migration-finops-dev\ncurrent-context: aks-migration-finops-dev\nkind: Config\nusers:\n- name: clusterUser_rg-migration-finops-dev_aks-migration-finops-dev\n  user:\n    client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZIakNDQXdhZ0F3SUJBZ0lSQUtqK0d0ZDVoUmhOMEtramY5SHVmVk13RFFZSktvWklodmNOQVFFTEJRQXcKRFRFTE1Ba0dBMVVFQXhNQ1kyRXdIaGNOTWpZd09USTJNVFV5TXpBMVdoY05Namd3T1RJMk1UVXpNekExV2pBdwpNUmN3RlFZRFZRUUtFdzV6ZVhOMFpXMDZiV0Z6ZEdWeWN6RVZNQk1HQTFVRUF4TU1iV0Z6ZEdWeVkyeHBaVzUwCk1JSUNJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBZzhBTUlJQ0NnS0NBZ0VBMHR4NGpxTjdNWGdoTjhYeE80WDQKc1A4Z29wM2dKdGtuVEpwcHFmUFd3NWs4Zkg4bWk4VVk0Ny81ZXEvYkJEdlFMZVJjbWNuRFkzenlPSFlXa21yaApNR3hzL0xTUHpzdHh5L0hEU1MzM1ZaRk4yTlBDaEU0V2RDNzRhbitDdVBpbkI4TUpNVVFnNVh3ak02M09pb0tsCnZQZkk5TFRlWlhLdjg4eUFDaE9aVEN5Y2N6OGdsWjkxREJHSHNDSEkrSkdENit3eVJTWXdkaG5MVGFiT25mQzUKeVRRSmhtcTNQUVVOK0M4TjhlSGdFVmg0czRkNkRyYmM3RVhxNE5xWGhIUmJocHlPT3FhL3JpVU4yb3l0TWJTZQpiQmIwVmtTZ2ZLQVZrZ1U5QkUvdlNnUjJzU3ZIV29yUlBiSmZlTVJNSmRWSkl2eS93d0dsYlZyVXhYV1lvR28yCkhVaEFMM2xMNE5NVjlzTWpGVlN4Si8vWTFwT2paTG1jb2R3UVVJT0dPV3EyYWxnM1NBSHd1dG1rNjdnVW5GWksKaDZtclFyZmFxNzJveGNUdVRtTFUzMzhHQXBZcWR1ejAxRVlQNmtJVHlpYzcwZSt2VUx2RXNES3hKTDBqaloyVwpKNm9jSkt5V3JtN0pXcjFTM1RzbFNhck55cHFJZmdlb2p5TloxRUl5VlEyWDhpOXBSWTdQMnk4bTQ5WCsrZlRwCnRZV29OYlNVTEN4TmdsU3pFN3E3ZGFOQWk5K3FPQUpJSXNkMFNwdjBSY3hvRXhOSnJOaUpDU0htQWtIMnJIcGkKMi90SDg4di8veUQrT3hNL056bHo0SHBmemxCUHNZNkYxNTRTdUdCR2tMTk1ZcC83SW80ZDd6RzZnK1dCRDlWTQoxMHpyQ1lzYnVReE5DcmVxaFl4eUFaRUNBd0VBQWFOV01GUXdEZ1lEVlIwUEFRSC9CQVFEQWdXZ01CTUdBMVVkCkpRUU1NQW9HQ0NzR0FRVUZCd01DTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVVStIQmhWZCsKV0Vrei9oQ0loWkFtTU1SbkE2OHdEUVlKS29aSWh2Y05BUUVMQlFBRGdnSUJBQldVNEdWSnlESGFJY3FDMDlyRAp3UTFQTHRmNUx3d1R4RFRuaVdDVi9DMDhyajB0VjBGd29qWjl5eVM2cUVia3hCeGdvSVRSK3l2aGxEVVFsL25LCndlajRlYXRWRDdGVWtNYlZGeS9rUTBIUXA4ekVvcFZiU0N1czZxdHNEUWI3Q2NweXJpWC9PaE0rU1RKRHQ4a0kKeHk2dXhnbXN2dm03SFZTS3hJeDFjYnAyUmVKNzNuZTZYNWlLRVYyRE5LK0pKUVBhbXVYU0lHVFc2ZjRmUmJ6bQpwQXczWjRiNDFySUdqdDlRZkVUUmFraGVpaE1ORGoxbGljUFUwNlN4WVdtbnhoUEx5aGdRSUdDVzlWUmpGRFpCCnBuc2N4MklKOVludlM5MkJScnV3bXBXQ3BvMWpIM3JwT010MDk5dzFFRTNUYm12aFl1d0Z4ZU1QdFpteHZndnUKT1YxWXVZWTVMVjk1bFFUdzRpSmlYTER3RWxLc1BNUWtsVWFBeDBSSW1YbjVsMVVlSDhBSWovRW5qN3hxZlRnYQpkZFFvMmF1ZjFOUnlGR0tDdCtQZEJUNzVjMy8yMFg4ZlhrbnJPUEdybWtLbTc1a0Q4ZENnWDFHK1V0WDhTd1NFCnA1TklkNjBkMU5ZcW9iVC9BcnJWei9YSEhLbTNSbDRqajFGYktpUzBDWWM1NGE5VU1jT1FTQjVsMVRuQlI1bXQKOFBjekoxQ2llTTZaRXBCUWRQdDhaSUN0Q1hJWXJ1dVJSdzVqQ050U3RkK3hnQm91TGFrRm1LM09vNG0yb3JhMQpkcFcwRWhaT3h2VHRZaFVIVEVIajh2dDNCaGtsdEtiUnUrN21PWEMxdUhJbDVjcndHeFZmN1RyQnRWSXBkYVdSCnhyZ0p2Z3VqWERtdzVpZW1POWRJVE1RRAotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==\n    client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlKS1FJQkFBS0NBZ0VBMHR4NGpxTjdNWGdoTjhYeE80WDRzUDhnb3AzZ0p0a25USnBwcWZQV3c1azhmSDhtCmk4VVk0Ny81ZXEvYkJEdlFMZVJjbWNuRFkzenlPSFlXa21yaE1HeHMvTFNQenN0eHkvSERTUzMzVlpGTjJOUEMKaEU0V2RDNzRhbitDdVBpbkI4TUpNVVFnNVh3ak02M09pb0tsdlBmSTlMVGVaWEt2ODh5QUNoT1pUQ3ljY3o4ZwpsWjkxREJHSHNDSEkrSkdENit3eVJTWXdkaG5MVGFiT25mQzV5VFFKaG1xM1BRVU4rQzhOOGVIZ0VWaDRzNGQ2CkRyYmM3RVhxNE5xWGhIUmJocHlPT3FhL3JpVU4yb3l0TWJTZWJCYjBWa1NnZktBVmtnVTlCRS92U2dSMnNTdkgKV29yUlBiSmZlTVJNSmRWSkl2eS93d0dsYlZyVXhYV1lvR28ySFVoQUwzbEw0Tk1WOXNNakZWU3hKLy9ZMXBPagpaTG1jb2R3UVVJT0dPV3EyYWxnM1NBSHd1dG1rNjdnVW5GWktoNm1yUXJmYXE3Mm94Y1R1VG1MVTMzOEdBcFlxCmR1ejAxRVlQNmtJVHlpYzcwZSt2VUx2RXNES3hKTDBqaloyV0o2b2NKS3lXcm03SldyMVMzVHNsU2FyTnlwcUkKZmdlb2p5TloxRUl5VlEyWDhpOXBSWTdQMnk4bTQ5WCsrZlRwdFlXb05iU1VMQ3hOZ2xTekU3cTdkYU5BaTkrcQpPQUpJSXNkMFNwdjBSY3hvRXhOSnJOaUpDU0htQWtIMnJIcGkyL3RIODh2Ly95RCtPeE0vTnpsejRIcGZ6bEJQCnNZNkYxNTRTdUdCR2tMTk1ZcC83SW80ZDd6RzZnK1dCRDlWTTEwenJDWXNidVF4TkNyZXFoWXh5QVpFQ0F3RUEKQVFLQ0FnQWYrbVdpSkRManJyZEM4UmNEa3U3RFVQM1BDNmhaMitiMDNCb1lOeTJqM2xKcEF4T0NjUEswWDRIagpWRllmeno1a0oxVFAwZVI2NnhFRTlRdTVTdEk1K01lU2o0T2J0Z2pkQ0I0NHMrcmxwREt0Sm5oQ2ZtRXpYNGczCkJuMTV0ZVFHN2xJdmtZaDNwUnJsbEg5VlREajhib3VnYU9tdGN2WXlRQnBPN09mN3dHdzlvaDQ3OHNIYWdiSVYKU1Jwa2NCVVVxMjU0UkRGblI4UW9VNXJVSXhUWjZiVmtHRDBQMlB0a1h5WjdQMmt1MkQ3OTR4YmtzbURReUUyMQpxaEQrZW5NQytDMHR3ZW9oNithczlWYXl5aFNZaWVhbVNxUVlJbU1ERVI1TzBCeVhHaFF5REZTZ2E1c09BMFl0ClYzL0E0UmJGWXBWbWFwSi9BaDV3ajhRRTEvYTZ0WGJkTlVsNG9BTUZvU3drKy95aWNsam9remtvR0ExSEVZaXYKYmdicXdxT051b0FuTGVVdGtoMUVkWWd1UC9MS1gxOWxlUVYvSy9CeThJcGFFaUJkQ1dmZ1lKbUNaWE52SE5pRwprY09HdGYrNEorKzE1L2UxQnlvRGZ6RFVGRUVPQXBQUXdCMzR2c3RpcklIZE9QUnk5UVliTmlxZnljS0E4Nko2CkpsT3RjMmxaTDVuMWZQY2hraDYweGR2R3E5azJTN2ptZG0wMzJlSEhDRjF6VWlzRTRPTmpkUUFLcXRXaUlvNTUKOUM0a1BoU1luSmRXV1g5WTRYYjhKaTBVc2VUTllRc3lyTk1odkNtQWlLdGJpMUplRjJjZTZMeXdvYU8yRGdhUgp3SDJ6YlEyZ1ZKNGtPTjBOMitVb0M5cllLWUowU0d0MDNwZmp1QWNRek1SV2xpaFA3UUtDQVFFQTE2L1Rnci8vCmlCZmsrK3hkTXphSlZqOWxzMEo3SnU5MUxRK2YzS1h0dWYxS0tEUUgvSWxEbGpqZjBHYUkxeTErUWFEOGpuNWIKOHpCb0xEV0wvTmxiKy9UblVjME0vVkZsQUFISHdzKzBhb3FhcndwMzRkTXJweG0vMnlVRTE3cjZMeU94T1o3ZwppZ2lZMXJmTFlScTNOSERvNFRwT05VZzBlRjlRUVkxU1pUL2VLRHRxd2NPWm5pVXJ4U3N6VXZwV1N0TnBDd01CCnd1bThOZ2hCSUpwK2VFdncxMjBBUEpGc3NGNkFaUGxDcHlJak1DNUZUT0w2US93amlwZmlPRzlpcTVCNENOdXQKc0NteE0rZEhsZnRLcDg0MmdPMDg5MFpISkxqTkFSYlNmM2NqdlpzcnFTQWU4b2VaV0JJZmJJL29jcnhHSllucwp4Ym94ZEpKVGZJb3Vsd0tDQVFFQStrVy8wY3ljSmYwUys5ZGpYRmdFVFBFZXdtZDQ1K3hHd1RHTlh6eVd3Z3l5CnQra0pudTdpZ2l1cUtYSjYxSzF5MmhLbUxGLzlieVVzV1djNDY1bG1rU0huM296SUFJb1oxSUJiWElSallacWYKY3V6ZU41U2NxRUlMTVBVTWQ0WjdRQ1ZQdWNnTjJzRitDSmRlSDRyZTN4Mko5bHFnNyttTFJKdldpSXNuN1FTSQpVcDQwZHFSK0hXMXBpeUkzN0FxUld0ZWd3NG5YNzArQldEalVhalkydzdiT0xRSG9aRjZzbTA1eFFpNnlLTlR5CjBaRlpER3FUUE01bHAxZnFqc1dSVWl5dmdmczRtbktYa2lCZld2NG1xU1ZUNndHdEs3UVk4U2hEOHZHRUV6S0gKTGFBQU1WUVV5YkhNRzNYL0FSbnI2MUZmbGkzdDk5YjBkMFplZEdMK0Z3S0NBUUFKTGNWZGloZ3d6WHVFTVJIaQpUUTdaS2NlRk1tNFZRUm1HZW1TK09oMTh6Y2VySUZPNnJvaSt5dHJUZnBtU05yQnAwSlVPNTFlNGFMWDJNNjBxCmJJR2FubGg5eGJFbzBwN3V1aVNyS0xXdjF3Z3dMTXpmUW1KWU1TTldDeVJDbmdWcG5pWTdvb1JCdTQzdGpWTE4KWmhxbjA2cEZjM3JDajdrVDZsSjdCNjJhKzNYVDFudDdsWHhqRzRmYVV6VlM4YTVjYnRUSWtDOHlBVXB1TGptLwpUblBWWUwzMkhRQm1rM1hCcDdQbEdDcDYvRnZzLy9zWkE0dk0rdHowVi9SYm5IbmhmVHR1ZlJMT0xXZ0tJbXlNCmVHNDc1KzJ2M09pOFNUUmIzclZ5dDJycjI4RWNuNDdqR3FmV2dHakpNN1E4cFg4cDZ0TTlZN284eStpdzRrMUYKUG9ndkFvSUJBUUNIZkxFT2kvMVFsNFBxY0wwcXBiK1dROGFLS2VnTGJoOFR3WmF1SXlmZVgyOTFIcVNGdFA5TQp4d1Mwc1hRTHBPYVRaaHN0MUwxbnFURXNLVFJvWDBCbWUzdUNRS2FabkNuRm44TlYvNW1wb2tLRnZmUERGU0lGCitOTUVLdlVYMCtidllBT2NLTkJQU0FiSjhlQVRwV05vV0I1ekRyY25pa0JKNFMrdjlkMmtjNXExVjA1Qm1HVnAKMnV5VFZPLy9TZTFNeDRVUnRwTCt6QVRTMU5reHNxM05JQzdYc0x1MWNvZHhBSE5TQitPTk5WTkszcXZkaStpdgp0M0RTdWthU0NpVFUzcm9ZM1A3VXBncW1JZjVkVFU5eXJIR1V2UENadzBMcGN3bnVBSSttc09qN2F5NFBobHhHCm9JbEZxSWhuZVRmOXlheThxWnExWEZvMkpCTklZTHI3QW9JQkFRQ2d5UW1MOFU4VUhxZE5HRFNXNDBnMGpFcWMKU0dmUHA4V1kwYStiNUVURXlFREVlalgyTkZvd0hCSDhibnFQcWxUYUplcjh4NGlqWnpST0dHRFIzWjlDVCtnZQpWQkJFOGMvK0lzUUdnQmhPR2RXblNGUE1nd053TVY2Ym5vREg0NE0rQTlwQWVIbWpOcWExRy9vYkNNY0hQTzBICkt5VklCczZmUmdDOTdjbURqUXM0dW13cHVhRHpPTDlTNjlmZ3RvRU44Z3B0UVRJa3liNTdSL2FYKzllc2NiK0cKMDQ2RVNSZ2orMU9aK2U1d3hhcmNkbGpreGIyeWJHVGZGQld5Y2VKL1VvdXdtbnBaVVFrYi9RM3hVd3FBVE9iMQpORlhtZFFKbFVpSlVPamdTMEduMjRvZWtOcVV1Y3NPMk9VQTNCaVJKQWFyMERxcGltUWlQTTNGN2hMMzgKLS0tLS1FTkQgUlNBIFBSSVZBVEUgS0VZLS0tLS0K\n    token: izrea3olatxhbmht3n4vhadzubi1yubx2z7v4l8ulv8amqnma10p4w1uz0sqmoprdue2ga58gce6plemgkmavqcrm446b9gqj8dg38ouxlifg3tgulq32rpyrsko64u2\n",
+            "kubelet_identity": [
+              {
+                "client_id": "b805fcaf-1615-4974-ac5f-68fbf98146e4",
+                "object_id": "9a5003d4-502c-40ba-a22d-9252f943dc78",
+                "user_assigned_identity_id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/MC_rg-migration-finops-dev_aks-migration-finops-dev_belgiumcentral/providers/Microsoft.ManagedIdentity/userAssignedIdentities/aks-migration-finops-dev-agentpool"
+              }
+            ],
+            "kubernetes_version": "1.35",
+            "linux_profile": [],
+            "local_account_disabled": false,
+            "location": "belgiumcentral",
+            "maintenance_window": [],
+            "maintenance_window_auto_upgrade": [],
+            "maintenance_window_node_os": [],
+            "microsoft_defender": [],
+            "monitor_metrics": [],
+            "name": "aks-migration-finops-dev",
+            "network_profile": [
+              {
+                "advanced_networking": [],
+                "dns_service_ip": "10.240.0.10",
+                "ip_versions": [
+                  "IPv4"
+                ],
+                "load_balancer_profile": [
+                  {
+                    "backend_pool_type": "NodeIPConfiguration",
+                    "effective_outbound_ips": [
+                      "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/MC_rg-migration-finops-dev_aks-migration-finops-dev_belgiumcentral/providers/Microsoft.Network/publicIPAddresses/a08e9046-fa9a-4d33-bf52-f64d5bc536d3"
+                    ],
+                    "idle_timeout_in_minutes": 0,
+                    "managed_outbound_ip_count": 1,
+                    "managed_outbound_ipv6_count": 0,
+                    "outbound_ip_address_ids": [],
+                    "outbound_ip_prefix_ids": [],
+                    "outbound_ports_allocated": 0
+                  }
+                ],
+                "load_balancer_sku": "standard",
+                "nat_gateway_profile": [],
+                "network_data_plane": "azure",
+                "network_mode": "",
+                "network_plugin": "azure",
+                "network_plugin_mode": "overlay",
+                "network_policy": "",
+                "outbound_type": "loadBalancer",
+                "pod_cidr": "10.244.0.0/16",
+                "pod_cidrs": [
+                  "10.244.0.0/16"
+                ],
+                "service_cidr": "10.240.0.0/16",
+                "service_cidrs": [
+                  "10.240.0.0/16"
+                ]
+              }
+            ],
+            "node_os_upgrade_channel": "NodeImage",
+            "node_provisioning_profile": [
+              {
+                "default_node_pools": "",
+                "mode": "Manual"
+              }
+            ],
+            "node_resource_group": "MC_rg-migration-finops-dev_aks-migration-finops-dev_belgiumcentral",
+            "node_resource_group_id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/MC_rg-migration-finops-dev_aks-migration-finops-dev_belgiumcentral",
+            "oidc_issuer_enabled": true,
+            "oidc_issuer_url": "https://belgiumcentral.oic.prod-aks.azure.com/f866a131-920d-46a8-9b24-f04aa9d17e2b/b6e6796e-3b01-4164-8aba-75b6fb8188d1/",
+            "oms_agent": [],
+            "open_service_mesh_enabled": false,
+            "portal_fqdn": "aksmigrationfinopsdev-yrw28hdj.portal.hcp.belgiumcentral.azmk8s.io",
+            "private_cluster_enabled": false,
+            "private_cluster_public_fqdn_enabled": false,
+            "private_dns_zone_id": "",
+            "private_fqdn": "",
+            "resource_group_name": "rg-migration-finops-dev",
+            "role_based_access_control_enabled": true,
+            "run_command_enabled": true,
+            "service_mesh_profile": [],
+            "service_principal": [],
+            "sku_tier": "Free",
+            "storage_profile": [],
+            "support_plan": "KubernetesOfficial",
+            "tags": {
+              "environment": "dev",
+              "managed_by": "terraform",
+              "project": "azure-migration-finops"
+            },
+            "timeouts": null,
+            "upgrade_override": [],
+            "web_app_routing": [],
+            "windows_profile": [
+              {
+                "admin_password": "",
+                "admin_username": "azureuser",
+                "gmsa": [],
+                "license": ""
+              }
+            ],
+            "workload_autoscaler_profile": [],
+            "workload_identity_enabled": true
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "kube_admin_config"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "kube_admin_config_raw"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "kube_config"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "kube_config_raw"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "windows_profile"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "admin_password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo1NDAwMDAwMDAwMDAwLCJkZWxldGUiOjU0MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjo1NDAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIyIn0=",
+          "dependencies": [
+            "azurerm_resource_group.migration",
+            "module.network.azurerm_subnet.subnet",
+            "module.network.azurerm_virtual_network.network"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "nsg",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-migration-finops-dev",
+            "location": "belgiumcentral",
+            "name": "nsg-migration-finops-dev",
+            "resource_group_name": "rg-migration-finops-dev",
+            "security_rule": [
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "VirtualNetwork",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "*",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "AllowInternalInbound",
+                "priority": 100,
+                "protocol": "*",
+                "source_address_prefix": "VirtualNetwork",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              },
+              {
+                "access": "Deny",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "*",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "DenyAllInboundFromInternet",
+                "priority": 200,
+                "protocol": "*",
+                "source_address_prefix": "Internet",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              }
+            ],
+            "tags": {
+              "environment": "dev",
+              "managed_by": "terraform",
+              "project": "azure-migration-finops"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "nsg-migration-finops-dev",
+            "resource_group_name": "rg-migration-finops-dev",
+            "subscription_id": "db64a48f-1849-4588-9958-880270f4e81e"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.migration"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "subnet",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address_prefixes": [
+              "10.0.1.0/24"
+            ],
+            "default_outbound_access_enabled": true,
+            "delegation": [],
+            "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/virtualNetworks/vnet-migration-finops-dev/subnets/subnet-migration-finops-dev",
+            "ip_address_pool": [],
+            "name": "subnet-migration-finops-dev",
+            "private_endpoint_network_policies": "Disabled",
+            "private_link_service_network_policies_enabled": true,
+            "resource_group_name": "rg-migration-finops-dev",
+            "service_endpoint_policy_ids": [],
+            "service_endpoints": [],
+            "sharing_scope": "",
+            "timeouts": null,
+            "virtual_network_name": "vnet-migration-finops-dev"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "subnet-migration-finops-dev",
+            "resource_group_name": "rg-migration-finops-dev",
+            "subscription_id": "db64a48f-1849-4588-9958-880270f4e81e",
+            "virtual_network_name": "vnet-migration-finops-dev"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.migration",
+            "module.network.azurerm_virtual_network.network"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "azurerm_subnet_network_security_group_association",
+      "name": "nsg_association",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/virtualNetworks/vnet-migration-finops-dev/subnets/subnet-migration-finops-dev",
+            "network_security_group_id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-migration-finops-dev",
+            "subnet_id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/virtualNetworks/vnet-migration-finops-dev/subnets/subnet-migration-finops-dev",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "azurerm_resource_group.migration",
+            "module.network.azurerm_network_security_group.nsg",
+            "module.network.azurerm_subnet.subnet",
+            "module.network.azurerm_virtual_network.network"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.network",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "network",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address_space": [
+              "10.0.0.0/16"
+            ],
+            "bgp_community": "",
+            "ddos_protection_plan": [],
+            "dns_servers": [],
+            "edge_zone": "",
+            "encryption": [],
+            "flow_timeout_in_minutes": 0,
+            "guid": "48c83c83-41b2-4ebd-b2bc-07bf830adf51",
+            "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/virtualNetworks/vnet-migration-finops-dev",
+            "ip_address_pool": [],
+            "location": "belgiumcentral",
+            "name": "vnet-migration-finops-dev",
+            "private_endpoint_vnet_policies": "Disabled",
+            "resource_group_name": "rg-migration-finops-dev",
+            "subnet": [
+              {
+                "address_prefixes": [
+                  "10.0.1.0/24"
+                ],
+                "default_outbound_access_enabled": true,
+                "delegation": [],
+                "id": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/virtualNetworks/vnet-migration-finops-dev/subnets/subnet-migration-finops-dev",
+                "name": "subnet-migration-finops-dev",
+                "private_endpoint_network_policies": "Disabled",
+                "private_link_service_network_policies_enabled": true,
+                "route_table_id": "",
+                "security_group": "/subscriptions/db64a48f-1849-4588-9958-880270f4e81e/resourceGroups/rg-migration-finops-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-migration-finops-dev",
+                "service_endpoint_policy_ids": [],
+                "service_endpoints": []
+              }
+            ],
+            "tags": {
+              "environment": "dev",
+              "managed_by": "terraform",
+              "project": "azure-migration-finops"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "vnet-migration-finops-dev",
+            "resource_group_name": "rg-migration-finops-dev",
+            "subscription_id": "db64a48f-1849-4588-9958-880270f4e81e"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.migration"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "module.aks.var.node_count",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.aks.var.node_count",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.aks.var.vm_size",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.aks.var.vm_size",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.aks.var.min_count",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.aks.var.min_count",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.aks.var.max_count",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.aks.var.max_count",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.acr.var.sku",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.acr.var.sku",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "var.acr_sku",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.acr_sku",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "module.aks.var.sku_tier",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "module.aks.var.sku_tier",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}

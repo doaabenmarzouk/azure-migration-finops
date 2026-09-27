@@ -32,3 +32,17 @@ output "acr_id" {
   description = "ID de l'Azure Container Registry"
   value       = module.acr.acr_id
 }
+output "key_vault_id" {
+  description = "ID du Key Vault créé"
+  value       = module.keyvault.key_vault_id
+}
+
+output "key_vault_uri" {
+  description = "URI du Key Vault"
+  value       = module.keyvault.key_vault_uri
+}
+
+output "key_vault_name" {
+  description = "Nom du Key Vault"
+  value       = module.keyvault.key_vault_name
+}

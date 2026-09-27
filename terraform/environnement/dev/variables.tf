@@ -79,3 +79,10 @@ variable "aks_dns_prefix" {
   type        = string
   default     = "aksmigrationfinopsdev"
 }
+
+variable "key_vault_name" {
+  description = "Nom globalement unique du Key Vault"
+  type        = string
+  default     = "kv-migrationfinops-dev"
+}
+

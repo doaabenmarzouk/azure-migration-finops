@@ -57,3 +57,17 @@ module "aks" {
   enable_auto_scaling     = false                 # valeur en dur, pas une variable
   tags                        = local.common_tags   # pas une variable
 }
+resource "azurerm_role_assignment" "aks_acr_pull"{
+          scope                = module.acr.acr_id
+          role_definition_name = "AcrPull"
+          principal_id         = module.aks.kubelet_identity_object_id
+}
+data "azurerm_client_config" "current" {}
+module "keyvault" {
+  source = "../../modules/keyvault"
+
+  key_vault_name       = var.key_vault_name
+  resource_group_name  = azurerm_resource_group.migration.name
+  location              = var.location
+  tags                     = local.common_tags
+}
