@@ -71,3 +71,8 @@ module "keyvault" {
   location              = var.location
   tags                     = local.common_tags
 }
+resource "azurerm_role_assignment" "aks_keyvault_secrets_user" {
+  scope                = module.keyvault.key_vault_id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id          = module.aks.aks_principal_id
+}

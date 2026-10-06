@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: azure-migration
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: azure-migration-monitoring
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: azure-migration-finops
