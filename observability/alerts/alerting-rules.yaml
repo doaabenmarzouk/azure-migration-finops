@@ -1,0 +1,106 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: azure-migration-alerting-rules
+  namespace: azure-migration-monitoring
+  labels:
+    release: monitoring
+
+spec:
+  groups:
+    # ==========================================
+    # 1. POD HEALTH ALERTS
+    # ==========================================
+    - name: aks.pod.alerts
+      interval: 30s
+      rules:
+        - alert: KubernetesPodNotReady
+          expr: |
+            kube_pod_status_ready{condition="true"} == 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Kubernetes pod is not ready"
+            description: >-
+              Pod {{ $labels.pod }} in namespace
+              {{ $labels.namespace }} has not been ready for 5 minutes.
+
+    # ==========================================
+    # 2. DEPLOYMENT AVAILABILITY ALERTS
+    # ==========================================
+    - name: aks.deployment.alerts
+      interval: 30s
+      rules:
+        - alert: KubernetesDeploymentReplicasMismatch
+          expr: |
+            kube_deployment_spec_replicas
+            >
+            kube_deployment_status_replicas_available
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Deployment replicas unavailable"
+            description: >-
+              Deployment {{ $labels.deployment }} in namespace
+              {{ $labels.namespace }} has fewer available replicas
+              than desired for 10 minutes.
+
+    # ==========================================
+    # 3. HIGH CPU ALERTS
+    # ==========================================
+    - name: aks.cpu.alerts
+      interval: 30s
+      rules:
+        - alert: KubernetesContainerHighCPU
+          expr: |
+            sum by (namespace, pod, container) (
+              rate(
+                container_cpu_usage_seconds_total{
+                  container!="",
+                  container!="POD"
+                }[5m]
+              )
+            ) > 0.8
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High container CPU usage"
+            description: >-
+              Container {{ $labels.container }} in pod {{ $labels.pod }}
+              in namespace {{ $labels.namespace }} has consumed more
+              than 0.8 CPU cores for 10 minutes.
+
+    # ==========================================
+    # 4. HIGH MEMORY ALERTS
+    # ==========================================
+    - name: aks.memory.alerts
+      interval: 30s
+      rules:
+        - alert: KubernetesContainerHighMemory
+          expr: |
+            (
+              container_memory_working_set_bytes{
+                container!="",
+                container!="POD"
+              }
+              /
+              on (namespace, pod, container)
+              kube_pod_container_resource_limits{
+                resource="memory",
+                unit="byte"
+              }
+            ) > 0.90
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Container memory usage is high"
+            description: >-
+              Container {{ $labels.container }} in pod {{ $labels.pod }}
+              in namespace {{ $labels.namespace }} is using more than
+              90 percent of its configured memory limit for 10 minutes.
+

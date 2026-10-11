@@ -32,12 +32,12 @@ spec:
                 name: voting-config
 
           resources:
-            requests:
-              cpu: 50m
-              memory: 64Mi
-            limits:
-              cpu: 250m
-              memory: 256Mi
+                requests:
+                       cpu: 25m
+                       memory: 64Mi
+                limits:
+                       cpu: 150m
+                       memory: 256Mi
 
           readinessProbe:
             tcpSocket:

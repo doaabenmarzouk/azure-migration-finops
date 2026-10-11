@@ -3,3 +3,7 @@
 .terraform/
 *.tfvars
 **/postgres-secret.yaml
+aks_grafana.pdf
+aks-ingress.pdf
+Guide_Troubleshooting_AKS_Azure_Kubernetes.pdf
+Rapport_Integration_KeyVault_AKS.pdf

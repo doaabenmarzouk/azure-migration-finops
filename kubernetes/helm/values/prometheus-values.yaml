@@ -1,0 +1,100 @@
+
+# ==========================================
+# PROMETHEUS OPERATOR
+# ==========================================
+prometheusOperator:
+  enabled: true
+
+  revisionHistoryLimit: 3
+
+  tls:
+    enabled: true
+    tlsMinVersion: VersionTLS13
+    internalPort: 10250
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 150m
+      memory: 128Mi
+
+# ==========================================
+# PROMETHEUS
+# ==========================================
+prometheus:
+  enabled: true
+  agentMode: false
+
+  prometheusSpec:
+    retention: 3d
+    logLevel: info
+    scrapeInterval: 30s
+    scrapeTimeout: 10s
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+# ==========================================
+# NODE EXPORTER
+# ==========================================
+nodeExporter:
+  enabled: true
+
+  resources:
+    requests:
+      cpu: 20m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+
+# ==========================================
+# KUBE-STATE-METRICS
+# ==========================================
+kubeStateMetrics:
+  enabled: true
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+
+# ==========================================
+# ALERTMANAGER
+# ==========================================
+alertmanager:
+  enabled: false
+
+# ==========================================
+# AKS CONTROL PLANE
+# API server activé ; composants managés
+# laissés désactivés par défaut ici
+# ==========================================
+kubeApiServer:
+  enabled: true
+
+kubeControllerManager:
+  enabled: false
+
+kubeScheduler:
+  enabled: false
+
+kubeEtcd:
+  enabled: false
+
+# ==========================================
+# GRAFANA INSTALLÉ SÉPARÉMENT
+# ==========================================
+grafana:
+  enabled: false

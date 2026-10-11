@@ -1,0 +1,90 @@
+
+# ==========================================
+# GRAFANA — Azure AKS
+# ==========================================
+replicas: 1
+
+# ==========================================
+# AUTHENTIFICATION
+# Secret Kubernetes existant
+# ==========================================
+admin:
+  existingSecret: grafana-admin-secret
+  userKey: admin-user
+  passwordKey: admin-password
+
+# ==========================================
+# RESSOURCES
+# ==========================================
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+# ==========================================
+# STOCKAGE
+# Désactivé pour le laboratoire
+# ==========================================
+persistence:
+  enabled: false
+
+# ==========================================
+# SERVICE — INTERNE AU CLUSTER
+# Port du service : 80
+# Port interne Grafana : 3000
+# ==========================================
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+# ==========================================
+# RBAC ET SERVICE ACCOUNT
+# ==========================================
+rbac:
+  create: true
+  pspEnabled: false
+
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false
+
+# ==========================================
+# DATASOURCE PROMETHEUS
+# Release Helm attendue : monitoring
+# Namespace : azure-migration-monitoring
+# Port Prometheus : 9090
+# ==========================================
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        uid: prometheus
+        type: prometheus
+        access: proxy
+        url: http://monitoring-kube-prometheus-prometheus.azure-migration-monitoring.svc.cluster.local:9090
+        isDefault: true
+        editable: false
+
+# ==========================================
+# DASHBOARDS
+# Import manuel dans un premier temps
+# ==========================================
+sidecar:
+  dashboards:
+    enabled: false
+  datasources:
+    enabled: false
+
+# ==========================================
+# OPTIONS NON ESSENTIELLES
+# ==========================================
+testFramework:
+  enabled: false
+
+initChownData:
+  enabled: false

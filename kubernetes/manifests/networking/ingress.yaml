@@ -3,32 +3,26 @@ kind: Ingress
 metadata:
   name: voting-ingress
   namespace: azure-migration
-  labels:
-    app.kubernetes.io/name: myingress
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
   ingressClassName: webapprouting.kubernetes.azure.com
   rules:
-  - host: vote.migration.local
-    http:
-      paths:
-      - pathType: Prefix
-        path: "/"
-        backend:
-          service:
-            name: vote
-            port: 
-              number: 80
+    - http:
+        paths:
+          - path: /result(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: result
+                port:
+                  number: 80
 
-  - host: result.migration.local
-    http:
-      paths:
-      - pathType: Prefix
-        path: "/"
-        backend:
-          service:
-            name: result 
-            port: 
-              number: 80
-
-
-
+          - path: /()(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: vote
+                port:
+                  number: 80

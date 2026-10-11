@@ -71,7 +71,7 @@ migration-cloud-finops/
 ├── microservices/               # Code source / Dockerfiles des services
 ├── kubernetes/
 │   ├── manifests/               # Deployments, Services, ConfigMaps
-│   └── helm-charts/
+│   └── helm/
 ├── observability/
 │   ├── prometheus/
 │   ├── grafana/dashboards/

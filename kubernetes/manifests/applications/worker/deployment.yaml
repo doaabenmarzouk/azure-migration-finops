@@ -29,9 +29,9 @@ spec:
                 name: postgres-secret
 
           resources:
-            requests:
-              cpu: 50m
-              memory: 64Mi
-            limits:
-              cpu: 250m
-              memory: 256Mi
+                requests:
+                      cpu: 25m
+                      memory: 64Mi
+                limits:
+                      cpu: 150m
+                      memory: 128Mi
