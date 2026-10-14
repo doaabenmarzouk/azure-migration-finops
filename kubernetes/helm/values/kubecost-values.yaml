@@ -1,0 +1,117 @@
+# Identifiant du cluster
+global:
+  clusterId: aks-migration-finops-dev-belgiumcentral
+
+# Interface web Kubecost
+frontend:
+  enabled: true
+  replicas: 1
+
+  resources:
+    requests:
+      cpu: 10m
+      memory: 55Mi
+    limits:
+      cpu: 100m
+      memory: 128Mi
+
+  service:
+    type: ClusterIP
+    port: 9090
+    targetPort: 9090
+
+# Stockage local des données de coûts
+localStore:
+  enabled: true
+
+  retention10m: 12
+  retention1h: 24
+  retention1d: 7
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 512Mi
+
+  persistentVolume:
+    enabled: true
+    size: 4Gi
+    storageClass: ""
+
+
+# Intégration des coûts Azure
+cloudCost:
+  enabled: true
+  cloudIntegrationSecret: kubecostazstorage
+
+
+# Agent de collecte et d'export des métriques
+finopsagent:
+  enabled: true
+
+  # Ressources réduites pour le cluster de développement à un seul nœud.
+  # À surveiller après le démarrage : les besoins réels peuvent augmenter.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+      ephemeral-storage: 50Mi
+    limits:
+      cpu: 500m
+      memory: 768Mi
+      ephemeral-storage: 2Gi
+
+  agent:
+    collectorDataSource:
+      enabled: true
+      scrapeInterval: 60s
+      retention10m: 6
+      retention1h: 3
+      retention1d: 2
+
+    exporter:
+      emissionInterval: 1m
+
+    cloudability:
+      enabled: false
+
+    kubecost:
+      customPrices:
+        enabled: false
+
+# Prévisions de coûts non nécessaires pour le moment
+forecasting:
+  enabled: false
+
+# Serveur MCP non nécessaire pour le projet
+mcp:
+  enabled: false
+
+# Aggregator Kubecost
+
+
+aggregator:
+  enabled: true
+  replicas: 1
+  retention10m: 0
+  retention1h: 24
+  retention1d: 7
+
+  aggregatorDbStorage:
+    storageRequest: 8Gi
+    storageClass: ""
+
+  persistentConfigsStorage:
+    storageRequest: 1Gi
+    storageClass: ""
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 1536Mi
+    limits:
+      cpu: 1000m
+      memory: 3Gi

@@ -1,8 +1,86 @@
+# ==================================================
+# TERRAFORM
+# ==================================================
 *.tfstate
+*.tfstate.*
 *.tfstate.backup
 .terraform/
+crash.log
+crash.*.log
 *.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Keep example variable files without secrets
+!*.tfvars.example
+
+# ==================================================
+# SECRETS AND CREDENTIALS
+# ==================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+
+# Kubecost Azure Cloud Cost integration
+**/cloud-integration.json
+
+# Kubernetes secrets
 **/postgres-secret.yaml
+**/*secret*.yaml
+**/*secret*.yml
+
+# Azure local credentials and Kubernetes configuration
+.azure/
+kubeconfig
+kubeconfig.*
+**/kubeconfig
+*.kubeconfig
+
+# ==================================================
+# IDE AND OPERATING SYSTEM
+# ==================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================================================
+# LOGS AND TEMPORARY FILES
+# ==================================================
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ==================================================
+# PYTHON
+# ==================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Kubecost - local diagnostic files and backups
+/kubecost-3.3.0.tgz
+/kubernetes/helm/values/kubecost-aggregator-current.yaml
+/kubernetes/helm/values/kubecost-default-values.yaml
+/kubernetes/helm/values/kubecost-manifest-current.yaml
+/kubernetes/helm/values/kubecost-values-all.yaml
+/kubernetes/helm/values/kubecost-values-backup.yaml
+# ==================================================
+# GENERATED REPORTS
+# ==================================================
 aks_grafana.pdf
 aks-ingress.pdf
 Guide_Troubleshooting_AKS_Azure_Kubernetes.pdf
